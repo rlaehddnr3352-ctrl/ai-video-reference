@@ -1,0 +1,10 @@
+{
+  "mode": "example",
+  "post": "2026-11-30",
+  "video": "https://raw.githubusercontent.com/rlaehddnr3352-ctrl/ai-video-reference/promo-tools/examples/code_ex_20/video.mp4",
+  "title": "영상 AI 없이 만든 브랜드 스토리 영상 2편 — 프롬프트 공개 #shorts",
+  "description": "▶ 이 카드들로 프롬프트 바로 만들기: https://ai-video-reference-kr.netlify.app/\n\n영상 AI 없이 만든 브랜드 스토리 영상 2편 🎬\nClaude에게 프롬프트 한 장을 주고, 코드(HTML·Canvas)로 그리게 한 영상이에요. 글자·숫자가 안 깨지는 게 장점이에요.\n\n① 선이 그어지며 이어지는 브랜드 연혁 타임라인\n세로선이 아래로 그어지면서 연도 점이 하나씩 켜지고, 옆에 그해의 사건이 카드로 붙어요. 회사 소개·브랜드 스토리·이력 정리에 좋아요.\n\n② 행성처럼 도는 서비스 구성 3D 다이어그램\n가운데 큰 구 주위를 작은 구 네 개가 궤도를 그리며 돌고, 각 구에 기능 이름표가 따라다녀요. 서비스 구성·브랜드 라인업 소개에 좋아요.\n\n📋 프롬프트 핵심 (① / ②)\nCreate a 12-second vertical (1080x1920) brand-history timeline as one HTML file with Canvas 2D.\nBrand: [BRAND]. Milestones (year, event): [YEAR 1 — EVENT], [YEAR 2 — EVENT], [YEAR 3 — EVENT], [YEAR 4 — EVENT], [YEAR 5 — EVENT].\n\nCreate an 11-second vertical (1080x1920) 3D \"ecosystem\" orbit diagram as one HTML file using Three.js.\nCenter: [MAIN SERVICE]. Orbiting items (4): [ITEM 1], [ITEM 2], [ITEM 3], [ITEM 4], each with a color.\n\n[대괄호]만 내 브랜드로 바꿔서 Claude에 붙여넣으면 돼요.\n🔗 ai-video-reference-kr.netlify.app/prompts/video (이 영상 프롬프트 전체 · 무료 · 회원가입 없음)\n\n어떤 제품으로 만들어 보고 싶어요?\n\n#AI영상 #AI광고 #프롬프트 #클로드 #모션그래픽 #쇼츠",
+  "tags": "AI영상,AI광고,프롬프트,카메라무빙,AI 영상 만들기,숏폼,",
+  "ai": true,
+  "pin_comment": "📌 영상에 나온 카드로 프롬프트를 바로 만들 수 있어요 👉 https://ai-video-reference-kr.netlify.app/ (무료 · 회원가입 없음) 어떤 제품으로 만들어 보고 싶어요?"
+}
