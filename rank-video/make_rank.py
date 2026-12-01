@@ -1,7 +1,7 @@
 """이번 주 터진 쇼츠 TOP 5 영상 만들기.
 사용: python3 make_rank.py <archive 폴더> <시작 YYYY-MM-DD> <끝 YYYY-MM-DD> <출력 mp4> [bgm.wav]
 - radar/archive/*.json 숏폼을 구독자 대비 배수로 정렬해 채널 중복 없이 5편 선택
-- 썸네일(oardefault 1080x1920, 없으면 frame0)을 thumbs/에 받음
+- 썸네일(oardefault 1080x1920, 없으면 frame0 → maxres·sd·hq)을 thumbs/에 받음
 - data.js 작성 → ad.html을 Playwright로 900프레임 렌더 → ffmpeg (BGM 1곡, -14 LUFS)
 """
 import json, glob, os, re, sys, subprocess, urllib.request
@@ -27,7 +27,7 @@ if len(picked) < 5: sys.exit(f"후보가 {len(picked)}편뿐이에요")
 
 os.makedirs(os.path.join(D, "thumbs"), exist_ok=True)
 def thumb(vid):
-    for k in ("oardefault", "frame0"):
+    for k in ("oardefault", "frame0", "maxresdefault", "sddefault", "hqdefault"):  # frame0이 작으면 가로 썸네일(가운데 잘림)로
         p = os.path.join(D, "thumbs", f"{vid}_{k}.jpg")
         try:
             data = urllib.request.urlopen(f"https://i.ytimg.com/vi/{vid}/{k}.jpg", timeout=20).read()
