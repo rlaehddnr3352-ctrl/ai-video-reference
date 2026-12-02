@@ -1,0 +1,10 @@
+{
+  "mode": "example",
+  "post": "2026-12-04",
+  "video": "https://raw.githubusercontent.com/rlaehddnr3352-ctrl/ai-video-reference/promo-tools/examples/code_ex_23/video.mp4",
+  "title": "영상 AI 없이 만든 퀴즈·레이싱 참여 영상 2편 — 프롬프트 공개 #shorts",
+  "description": "▶ 이 카드들로 프롬프트 바로 만들기: https://ai-video-reference-kr.netlify.app/\n\n영상 AI 없이 만든 퀴즈·레이싱 참여 영상 2편 🎬\nClaude에게 프롬프트 한 장을 주고, 코드(HTML·Canvas)로 그리게 한 영상이에요. 글자·숫자가 안 깨지는 게 장점이에요.\n\n① 4지선다 퀴즈쇼로 참여를 부르는 영상\nTV 퀴즈쇼처럼 문제가 뜨고 보기 4개가 나온 뒤 타이머가 줄어들어요. 정답이 공개되면 댓글 참여를 유도해요. 댓글 이벤트용이에요.\n\n② 위에서 내려다보는 배송 레이싱 게임 영상\n위에서 본 도로를 우리 배송 트럭이 장애물을 피해 달리며 다른 차들을 앞지르고, 결승선에서 '1등 도착'이 떠요. 빠른 배송을 재미있게 보여 줘요.\n\n📋 프롬프트 핵심 (① / ②)\nCreate a 12-second vertical (1080x1920) quiz-show video as one HTML file with Canvas 2D.\nQuestion: \"[QUESTION]\". Options A–D: [OPTION A], [OPTION B], [OPTION C], [OPTION D]. Correct: [B]. Follow-up: \"[COMMENT PROMPT — e.g. 정답 맞힌 분 댓글로!]\".\n\nCreate an 11-second vertical (1080x1920) top-down racing game video as one HTML file with Canvas 2D.\nHero vehicle: a delivery truck in [BRAND COLOR] with \"[BRAND]\" on the roof. Rivals: three gray cars labeled \"[RIVAL LABEL — e.g. 일반 배송]\". Finish banner: \"[FINISH TEXT]\".\n\n[대괄호]만 내 브랜드로 바꿔서 Claude에 붙여넣으면 돼요.\n🔗 ai-video-reference-kr.netlify.app/prompts/video (이 영상 프롬프트 전체 · 무료 · 회원가입 없음)\n\n어떤 제품으로 만들어 보고 싶어요?\n\n#AI영상 #AI광고 #프롬프트 #클로드 #모션그래픽 #쇼츠",
+  "tags": "AI영상,AI광고,프롬프트,카메라무빙,AI 영상 만들기,숏폼,",
+  "ai": true,
+  "pin_comment": "📌 영상에 나온 카드로 프롬프트를 바로 만들 수 있어요 👉 https://ai-video-reference-kr.netlify.app/ (무료 · 회원가입 없음) 어떤 제품으로 만들어 보고 싶어요?"
+}
