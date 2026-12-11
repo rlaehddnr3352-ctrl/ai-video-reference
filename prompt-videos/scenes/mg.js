@@ -352,4 +352,112 @@ def("mg09", 6, t => {
     tag("G16", "Vox 스타일 종이 설명", "paper explainer");
   }, { title: "Vox 스타일 종이 설명" });
 }
+// ---------- G17 cursor UI demo (SaaS launch) ----------
+{
+  const Q = "다음 주 회의 내용 정리해 줘";
+  const cards = [["요약", "결정 3건 · 할 일 5건"], ["일정", "화 10:00 디자인 리뷰"], ["담당", "민지 · 현우 · 서연"]];
+  def("mg17", 6, t => {
+    L.fill(PAPER); L.glow(cx, 560, 700, RED, .12);
+    L.rise("클릭 한 번이면", cx, 330, 76, INK, t, .1, .04, .45);
+    const push = ease(t, 4.3, 5.4, E.io), s = lerp(1, 1.32, push), fx = cx, fy = 1180;
+    L.g.save(); L.g.translate(fx, fy); L.g.scale(s, s); L.g.translate(-fx, -fy);
+    L.browser(90, 520, 900, 1160, "app.haru.studio", (w, h) => {
+      L.g.fillStyle = "#f7f6f3"; L.g.fillRect(0, 0, w, h);
+      L.box(40, 40, w - 80, 120, 24, "#fff", "#d9d2c4", 3);
+      const typed = L.type(Q, 70, 116, 40, INK, t, 1.15, 16, 700, "left", KR, t < 2.9);
+      const press = t > 2.85 && t < 3.05 ? .92 : 1;
+      L.at(w - 140, 100, press, 0, 1, () => { L.box(-80, -42, 160, 84, 42, t > 2.9 ? INK : RED); L.txt("보내기", 0, 14, 34, "#fff", 900, "center"); });
+      cards.forEach((c, i) => { const k = ease(t, 3.1 + i * .22, 3.6 + i * .22, E.back); if (k <= 0) return;
+        L.at(w / 2, 300 + i * 230, lerp(.85, 1, k), 0, clamp(k), () => { L.box(-(w - 80) / 2, -90, w - 80, 190, 26, "#fff", i === 0 ? RED : "#e2dccf", i === 0 ? 5 : 3);
+          L.box(-(w - 80) / 2 + 36, -52, 120, 48, 24, i === 0 ? RED : INK); L.txt(c[0], -(w - 80) / 2 + 96, -18, 28, "#fff", 900, "center");
+          L.txt(c[1], -(w - 80) / 2 + 36, 62, 44, INK, 800, "left"); }); });
+    });
+    L.g.restore();
+    // cursor path: in -> input -> button -> first card
+    const P = [[1000, 1900], [300, 670], [300, 670], [840, 620], [840, 620], [520, 900]];
+    const T = [0, .9, 2.6, 2.85, 3.6, 4.2];
+    let x = P[0][0], y = P[0][1];
+    for (let i = 1; i < P.length; i++) if (t >= T[i - 1]) { const k = ease(t, T[i - 1], T[i], E.io); x = lerp(P[i - 1][0], P[i][0], k); y = lerp(P[i - 1][1], P[i][1], k); }
+    [1.0, 2.9].forEach(tc => { const r = seg(t, tc, tc + .45); if (r > 0 && r < 1) { L.g.globalAlpha = 1 - r; L.circ(tc < 2 ? 300 : 840, tc < 2 ? 670 : 620, 20 + r * 70, null, RED, 6); L.g.globalAlpha = 1; } });
+    const cs = 1 - push * .0;
+    L.at(x, y, cs, 0, 1, () => { L.g.beginPath(); L.g.moveTo(0, 0); L.g.lineTo(0, 64); L.g.lineTo(16, 50); L.g.lineTo(28, 76); L.g.lineTo(40, 70); L.g.lineTo(28, 46); L.g.lineTo(48, 46); L.g.closePath(); L.g.fillStyle = INK; L.g.fill(); L.g.strokeStyle = "#fff"; L.g.lineWidth = 4; L.g.stroke(); });
+    tag("G17", "커서 UI 데모", "cursor UI demo");
+  }, { title: "커서 UI 데모" });
+}
+
+// ---------- G18 beat-synced motion ----------
+{
+  const BPM = 120, B = 60 / BPM, words = ["오늘", "딱", "한 잔", "어때?"];
+  def("mg18", 6, t => {
+    const n = Math.floor(t / B), ph = (t % B) / B, kick = Math.exp(-ph * 6); // 1 on the beat, decays
+    const dark = n % 2 === 1;
+    L.fill(dark ? INK : PAPER);
+    L.glow(cx, cy, 700 + kick * 250, RED, .18 + kick * .25);
+    // pumping ring
+    L.circ(cx, cy - 60, 330 + kick * 70, null, RED, 18 + kick * 20);
+    // equalizer bars along the bottom
+    for (let i = 0; i < 18; i++) { const hgt = 60 + 260 * kick * (0.45 + 0.55 * Math.abs(Math.sin(i * 1.7 + n))); L.box(90 + i * 51, 1560 - hgt, 34, hgt, 10, dark ? "#fff" : INK); }
+    // word changes on every beat, scales in on the hit
+    const w = words[n % 4]; const sc = 1 + kick * .18;
+    L.at(cx, cy, sc, 0, 1, () => L.txt(w, 0, 0, 230, dark ? "#fff" : INK, 900, "center", KR, "middle"));
+    // 1-2-3-4 counter
+    for (let i = 0; i < 4; i++) L.circ(cx - 120 + i * 80, 1700, 18 + (i === n % 4 ? kick * 10 : 0), i === n % 4 ? RED : (dark ? "#555" : SOFT));
+    L.txt(BPM + " BPM", cx, 380, 44, dark ? "rgba(255,255,255,.7)" : "rgba(31,31,34,.6)", 700, "center", MONO);
+    tag("G18", "비트 싱크", "beat-synced motion", dark);
+  }, { title: "비트 싱크" });
+}
+
+// ---------- G19 evolution morph timeline ----------
+{
+  const ST = [ // year, w, h, radius, screen ratio, label
+    [1990, 210, 620, 30, .25, "벽돌폰"], [2001, 300, 520, 70, .45, "폴더폰"], [2008, 380, 720, 56, .82, "스마트폰"], [2026, 600, 720, 40, .92, "폴더블"]];
+  def("mg19", 6, t => {
+    L.fill(PAPER);
+    L.txt("30년을 6초에", cx, 330, 72, INK, 900, "center");
+    const seq = [[.4, 1.2], [1.9, 2.7], [3.4, 4.2]];
+    const k = seq.reduce((acc, [a, b]) => acc + ease(t, a, b, E.io), 0);
+    const i0 = Math.min(3, Math.floor(k)), i1 = Math.min(3, i0 + 1), f = k - i0;
+    const A = ST[i0], Bs = ST[i1], m = j => lerp(A[j], Bs[j], f);
+    const w = m(1), h = m(2), r = m(3), sr = m(4), year = Math.round(lerp(A[0], Bs[0], f));
+    const y0 = 900;
+    L.g.save(); L.g.shadowColor = "rgba(0,0,0,.25)"; L.g.shadowBlur = 50; L.g.shadowOffsetY = 24; L.box(cx - w / 2, y0 - h / 2, w, h, r, INK); L.g.restore();
+    const sh = h * sr * .85, sw = w * (sr > .5 ? .88 : .7);
+    L.box(cx - sw / 2, y0 - h / 2 + (h - sh) * (sr > .5 ? .5 : .18), sw, sh, r * .6, L.mix("#9fb59a", "#e5383b", clamp((sr - .25) / .67)));
+    if (sr < .6) for (let q = 0; q < 9; q++) { const kx = (q % 3 - 1) * w * .22, ky = Math.floor(q / 3) * h * .1; L.box(cx + kx - w * .08, y0 + h * .12 + ky, w * .16, h * .06, 8, "#3a3a40"); }
+    if (i0 === 2 && f > .5 || i0 === 3) L.line(cx, y0 - h / 2 + 30, cx, y0 + h / 2 - 30, "rgba(255,255,255,.35)", 4);
+    L.txt(String(year), cx, 1430, 150, INK, 900, "center", INTER);
+    L.txt(f < .5 ? A[5] : Bs[5], cx, 1520, 50, RED, 900, "center");
+    // timeline
+    L.line(140, 1650, W - 140, 1650, SOFT, 8);
+    ST.forEach((s, i) => { const x = lerp(140, W - 140, i / 3); L.circ(x, 1650, 16, i <= k + .01 ? RED : SOFT); L.txt(String(s[0]), x, 1708, 30, INK, 700, "center", MONO); });
+    L.circ(lerp(140, W - 140, k / 3), 1650, 26, null, RED, 6);
+    tag("G19", "진화 모핑 타임라인", "evolution morph timeline");
+  }, { title: "진화 모핑 타임라인", poster: .75 });
+}
+
+// ---------- G20 logo sting ----------
+{
+  def("mg20", 6, t => {
+    const out = ease(t, 5.2, 5.8, E.in);
+    L.fill(INK); L.glow(cx, cy - 120, 800, RED, .12 + .18 * ease(t, 1.6, 2.2));
+    L.g.save(); L.g.globalAlpha = 1 - out;
+    const R0 = 210, my = cy - 200;
+    // 1) stroke draws the mark
+    const d = ease(t, .3, 1.5, E.io);
+    L.g.beginPath(); L.g.arc(cx, my, R0, -Math.PI / 2, -Math.PI / 2 + d * Math.PI * 2); L.g.strokeStyle = "#fff"; L.g.lineWidth = 14; L.g.lineCap = "round"; L.g.stroke();
+    // 2) fill pops with a little overshoot
+    const fk = ease(t, 1.5, 2.1, E.back);
+    if (fk > 0) { L.circ(cx, my, R0 * fk, RED); L.g.save(); L.g.beginPath(); L.g.arc(cx, my, R0 * fk, 0, 7); L.g.clip();
+      // sun + horizon icon inside
+      L.circ(cx, my + 40, 90 * fk, "#fff"); L.box(cx - R0, my + 60, R0 * 2, R0, 0, RED); L.line(cx - 130, my + 60, cx + 130, my + 60, "#fff", 12);
+      // 3) light sweep
+      const sw = seg(t, 2.3, 3.0); if (sw > 0 && sw < 1) { const gx = lerp(cx - R0 * 1.6, cx + R0 * 1.6, sw); const gr = L.g.createLinearGradient(gx - 80, 0, gx + 80, 0); gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(.5, "rgba(255,255,255,.65)"); gr.addColorStop(1, "rgba(255,255,255,0)"); L.g.fillStyle = gr; L.g.fillRect(cx - R0, my - R0, R0 * 2, R0 * 2); }
+      L.g.restore(); }
+    // 4) wordmark rises letter by letter, tagline fades in
+    L.rise("하루공방", cx, my + R0 + 230, 150, "#fff", t, 2.4, .08, .5);
+    L.g.globalAlpha = (1 - out) * ease(t, 3.4, 4.0); L.txt("매일 쓰는 것을 오래 쓰게", cx, my + R0 + 330, 48, "rgba(255,255,255,.75)", 700, "center");
+    L.g.restore();
+    tag("G20", "로고 스팅", "logo sting", true);
+  }, { title: "로고 스팅", poster: .7 });
+}
 })();
