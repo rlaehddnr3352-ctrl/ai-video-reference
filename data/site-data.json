@@ -1204,7 +1204,7 @@
    "정보형"
   ]
  },
- "MGV": "https://cdn.jsdelivr.net/gh/rlaehddnr3352-ctrl/ai-video-reference@8b4e078c0d72bc0c6b06db4011746fba848d0a1d/v/mg/",
+ "MGV": "https://cdn.jsdelivr.net/gh/rlaehddnr3352-ctrl/ai-video-reference@f37baf392e04232acbef444d79d129d8b4b613bd/v/mg/",
  "MG_AM": {
   "g01": "99-knockout-zoom",
   "g02": "122-app-promo",
@@ -1221,7 +1221,11 @@
   "g13": "121-mesh-gradient",
   "g14": "17-hangul-particles",
   "g15": "32-dataviz-motion",
-  "g16": "101-marker-annotate"
+  "g16": "101-marker-annotate",
+  "g17": "122-app-promo",
+  "g18": "114-beat-type",
+  "g19": "129-timeline",
+  "g20": "116-logo-reveal"
  },
  "MG": [
   {
@@ -1431,6 +1435,58 @@
     "후기·신뢰"
    ],
    "ko_how": "질감 있는 종이 배경에 테이프로 붙인 문서가 있고, 핵심 문장에 형광펜이 그어지고, 카메라가 그 문장으로 다가가며 숫자에 빨간 손그림 동그라미가 쳐지게 해"
+  },
+  {
+   "id": "g17",
+   "at": "shot",
+   "ko": "커서 UI 데모",
+   "en": "Cursor UI demo: a browser window of a clean app, a cursor glides in and clicks the input, a request types out letter by letter, the cursor presses the send button (it squashes on click with a ripple), result cards pop in one by one with a slight overshoot, then the camera pushes in on the first result",
+   "use": "커서가 클릭·입력하며 앱 쓰는 법을 보여 줌",
+   "when": "앱 · 웹 서비스 출시, 기능 소개, SaaS 런치 영상",
+   "uses": [
+    "제품 소개",
+    "정보형"
+   ],
+   "ko_how": "브라우저 창 안 앱 화면에서 커서가 들어와 입력칸을 클릭하고, 요청 문장이 한 글자씩 타이핑되고, 보내기 버튼을 누르면(눌릴 때 살짝 작아지고 물결이 퍼짐) 결과 카드 3장이 차례로 튀어나오고, 카메라가 첫 카드로 다가가게 해"
+  },
+  {
+   "id": "g18",
+   "at": "shot",
+   "ko": "비트 싱크",
+   "en": "Beat-synced motion: at 120 BPM every beat swaps the big word, the ring pumps and the background flips between light and dark, equalizer bars jump on the kick and decay between beats, a 1-2-3-4 beat counter at the bottom",
+   "use": "음악 박자마다 글자 · 도형 · 배경이 바뀜",
+   "when": "음악 깔린 쇼츠, 리듬감 있는 광고, 신제품 티저",
+   "uses": [
+    "훅",
+    "감성·브랜드"
+   ],
+   "ko_how": "120 BPM 기준으로 박자마다 큰 단어가 바뀌고, 원이 쿵 하고 커졌다 줄고, 배경이 밝음 · 어둠으로 번갈아 바뀌고, 아래 막대가 킥에 맞춰 튀었다 가라앉게 해. 박자 시간은 음악 BPM으로 계산해(60 ÷ BPM초마다 한 박)"
+  },
+  {
+   "id": "g19",
+   "at": "shot",
+   "ko": "진화 모핑 타임라인",
+   "en": "Evolution morph timeline: one object morphs smoothly in place through four eras (size, corner radius and screen change), a big year counter rolls with each change, the era name swaps, and a dot travels along a timeline at the bottom",
+   "use": "물건 하나가 시대별로 변신 + 연도 숫자",
+   "when": "제품 · 기술의 역사, 브랜드 변천사, '그때 vs 지금' 비교",
+   "uses": [
+    "정보형",
+    "감성·브랜드"
+   ],
+   "ko_how": "물건 하나가 제자리에서 시대별 모양으로 부드럽게 변신하고(크기 · 모서리 · 화면이 바뀜), 큰 연도 숫자가 굴러가며 바뀌고, 시대 이름이 바뀌고, 아래 타임라인 위 점이 따라 이동하게 해"
+  },
+  {
+   "id": "g20",
+   "at": "shot",
+   "ko": "로고 스팅",
+   "en": "Logo sting: on a dark background a single stroke draws the circle mark, the fill pops in with a slight overshoot, a light sweep glides across the mark, the wordmark rises letter by letter and the tagline fades in, a short hold, then everything fades out",
+   "use": "선이 그려지고 색이 차며 로고 완성",
+   "when": "영상 시작 · 끝 브랜드 인트로, 채널 오프닝",
+   "uses": [
+    "감성·브랜드",
+    "제품 소개"
+   ],
+   "ko_how": "어두운 배경에서 선 하나가 원형 로고를 그리고, 색이 살짝 튕기며 차오르고, 빛이 로고 위를 한 번 쓸고 지나가고, 브랜드 이름이 한 글자씩 올라오고 한 줄 문구가 서서히 나타난 뒤 잠깐 멈췄다 사라지게 해"
   }
  ],
  "ACT_LV": [
@@ -5509,7 +5565,8 @@
     "F08",
     "G03",
     "G13",
-    "M09"
+    "M09",
+    "G20"
    ]
   },
   {
@@ -5547,7 +5604,9 @@
     "E01",
     "E02",
     "E21",
-    "A07"
+    "A07",
+    "G17",
+    "G18"
    ]
   },
   {
@@ -5624,7 +5683,8 @@
     "E17",
     "E23",
     "T21",
-    "H09"
+    "H09",
+    "G19"
    ]
   },
   {
@@ -5702,7 +5762,10 @@
     "C08",
     "M08",
     "M09",
-    "M19"
+    "M19",
+    "G17",
+    "G18",
+    "G20"
    ]
   },
   {
@@ -5784,7 +5847,9 @@
     "C03",
     "C05",
     "L01",
-    "T06"
+    "T06",
+    "G17",
+    "G19"
    ]
   },
   {
@@ -5886,7 +5951,8 @@
     "A09",
     "X03",
     "M15",
-    "M19"
+    "M19",
+    "G19"
    ]
   },
   {
@@ -5917,7 +5983,8 @@
     "G12",
     "F08",
     "A09",
-    "X05"
+    "X05",
+    "G18"
    ]
   }
  ]

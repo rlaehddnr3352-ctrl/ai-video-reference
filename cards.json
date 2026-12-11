@@ -1,7 +1,7 @@
 {
  "site": "AI 영상 레퍼런스 보관함",
  "url": "https://ai-video-reference-kr.netlify.app/",
- "updated": "2026-10-16",
+ "updated": "2026-12-11",
  "prompt_order": [
   "CORE",
   "IDENTITY LOCK",
@@ -1937,6 +1937,50 @@
    "prompt_simple": "HTML/CSS/JS로 6초짜리 세로(9:16) 모션 그래픽을 만들고 MP4로 렌더링해 줘. 주제는 [product]. 기법은 Vox 스타일 종이 설명(Vox-style paper explainer): 질감 있는 종이 배경에 테이프로 붙인 문서가 있고, 핵심 문장에 형광펜이 그어지고, 카메라가 그 문장으로 다가가며 숫자에 빨간 손그림 동그라미가 쳐지게 해.",
    "prompt_detail": "Build a 9:16 motion-graphics clip in HTML/CSS/JS (canvas or DOM), then render it frame by frame to MP4 (e.g. Playwright screenshots + ffmpeg, or HyperFrames).\nTechnique: Vox-style paper explainer: a paper document taped on a textured background, a marker highlight sweeps across one key sentence, the camera pushes in, a hand-drawn red circle marks the number and a label pops up.\nSubject: [product]. Length 6s, 30fps, loop-friendly first and last frame.\nUse flat shapes, bold type and 2–3 brand colors; drive every animation from one time value t so each frame is deterministic.\nUse it inside one beat. Keep the bottom 15% free for captions.\nIf the aimotion skill (github.com/kstost/cokacmotion) is installed, read the notes of demo 101-marker-annotate and borrow only its technique, not its scene.",
    "url": "https://ai-video-reference-kr.netlify.app/card/g16.html"
+  },
+  {
+   "code": "G17",
+   "category": "motion_graphics",
+   "name": "커서 UI 데모",
+   "name_en": "Cursor UI demo",
+   "description": "커서가 클릭·입력하며 앱 쓰는 법을 보여 줌",
+   "when_to_use": "앱 · 웹 서비스 출시, 기능 소개, SaaS 런치 영상",
+   "prompt_simple": "HTML/CSS/JS로 6초짜리 세로(9:16) 모션 그래픽을 만들고 MP4로 렌더링해 줘. 주제는 [product]. 기법은 커서 UI 데모(Cursor UI demo): 브라우저 창 안 앱 화면에서 커서가 들어와 입력칸을 클릭하고, 요청 문장이 한 글자씩 타이핑되고, 보내기 버튼을 누르면(눌릴 때 살짝 작아지고 물결이 퍼짐) 결과 카드 3장이 차례로 튀어나오고, 카메라가 첫 카드로 다가가게 해.",
+   "prompt_detail": "Build a 9:16 motion-graphics clip in HTML/CSS/JS (canvas or DOM), then render it frame by frame to MP4 (e.g. Playwright screenshots + ffmpeg, or HyperFrames).\nTechnique: Cursor UI demo: a browser window of a clean app, a cursor glides in and clicks the input, a request types out letter by letter, the cursor presses the send button (it squashes on click with a ripple), result cards pop in one by one with a slight overshoot, then the camera pushes in on the first result.\nSubject: [product]. Length 6s, 30fps, loop-friendly first and last frame.\nUse flat shapes, bold type and 2–3 brand colors; drive every animation from one time value t so each frame is deterministic.\nUse it inside one beat. Keep the bottom 15% free for captions.\nIf the aimotion skill (github.com/kstost/cokacmotion) is installed, read the notes of demo 122-app-promo and borrow only its technique, not its scene.",
+   "url": "https://ai-video-reference-kr.netlify.app/card/g17.html"
+  },
+  {
+   "code": "G18",
+   "category": "motion_graphics",
+   "name": "비트 싱크",
+   "name_en": "Beat-synced motion",
+   "description": "음악 박자마다 글자 · 도형 · 배경이 바뀜",
+   "when_to_use": "음악 깔린 쇼츠, 리듬감 있는 광고, 신제품 티저",
+   "prompt_simple": "HTML/CSS/JS로 6초짜리 세로(9:16) 모션 그래픽을 만들고 MP4로 렌더링해 줘. 주제는 [product]. 기법은 비트 싱크(Beat-synced motion): 120 BPM 기준으로 박자마다 큰 단어가 바뀌고, 원이 쿵 하고 커졌다 줄고, 배경이 밝음 · 어둠으로 번갈아 바뀌고, 아래 막대가 킥에 맞춰 튀었다 가라앉게 해. 박자 시간은 음악 BPM으로 계산해(60 ÷ BPM초마다 한 박).",
+   "prompt_detail": "Build a 9:16 motion-graphics clip in HTML/CSS/JS (canvas or DOM), then render it frame by frame to MP4 (e.g. Playwright screenshots + ffmpeg, or HyperFrames).\nTechnique: Beat-synced motion: at 120 BPM every beat swaps the big word, the ring pumps and the background flips between light and dark, equalizer bars jump on the kick and decay between beats, a 1-2-3-4 beat counter at the bottom.\nSubject: [product]. Length 6s, 30fps, loop-friendly first and last frame.\nUse flat shapes, bold type and 2–3 brand colors; drive every animation from one time value t so each frame is deterministic.\nUse it inside one beat. Keep the bottom 15% free for captions.\nIf the aimotion skill (github.com/kstost/cokacmotion) is installed, read the notes of demo 114-beat-type and borrow only its technique, not its scene.",
+   "url": "https://ai-video-reference-kr.netlify.app/card/g18.html"
+  },
+  {
+   "code": "G19",
+   "category": "motion_graphics",
+   "name": "진화 모핑 타임라인",
+   "name_en": "Evolution morph timeline",
+   "description": "물건 하나가 시대별로 변신 + 연도 숫자",
+   "when_to_use": "제품 · 기술의 역사, 브랜드 변천사, '그때 vs 지금' 비교",
+   "prompt_simple": "HTML/CSS/JS로 6초짜리 세로(9:16) 모션 그래픽을 만들고 MP4로 렌더링해 줘. 주제는 [product]. 기법은 진화 모핑 타임라인(Evolution morph timeline): 물건 하나가 제자리에서 시대별 모양으로 부드럽게 변신하고(크기 · 모서리 · 화면이 바뀜), 큰 연도 숫자가 굴러가며 바뀌고, 시대 이름이 바뀌고, 아래 타임라인 위 점이 따라 이동하게 해.",
+   "prompt_detail": "Build a 9:16 motion-graphics clip in HTML/CSS/JS (canvas or DOM), then render it frame by frame to MP4 (e.g. Playwright screenshots + ffmpeg, or HyperFrames).\nTechnique: Evolution morph timeline: one object morphs smoothly in place through four eras (size, corner radius and screen change), a big year counter rolls with each change, the era name swaps, and a dot travels along a timeline at the bottom.\nSubject: [product]. Length 6s, 30fps, loop-friendly first and last frame.\nUse flat shapes, bold type and 2–3 brand colors; drive every animation from one time value t so each frame is deterministic.\nUse it inside one beat. Keep the bottom 15% free for captions.\nIf the aimotion skill (github.com/kstost/cokacmotion) is installed, read the notes of demo 129-timeline and borrow only its technique, not its scene.",
+   "url": "https://ai-video-reference-kr.netlify.app/card/g19.html"
+  },
+  {
+   "code": "G20",
+   "category": "motion_graphics",
+   "name": "로고 스팅",
+   "name_en": "Logo sting",
+   "description": "선이 그려지고 색이 차며 로고 완성",
+   "when_to_use": "영상 시작 · 끝 브랜드 인트로, 채널 오프닝",
+   "prompt_simple": "HTML/CSS/JS로 6초짜리 세로(9:16) 모션 그래픽을 만들고 MP4로 렌더링해 줘. 주제는 [product]. 기법은 로고 스팅(Logo sting): 어두운 배경에서 선 하나가 원형 로고를 그리고, 색이 살짝 튕기며 차오르고, 빛이 로고 위를 한 번 쓸고 지나가고, 브랜드 이름이 한 글자씩 올라오고 한 줄 문구가 서서히 나타난 뒤 잠깐 멈췄다 사라지게 해.",
+   "prompt_detail": "Build a 9:16 motion-graphics clip in HTML/CSS/JS (canvas or DOM), then render it frame by frame to MP4 (e.g. Playwright screenshots + ffmpeg, or HyperFrames).\nTechnique: Logo sting: on a dark background a single stroke draws the circle mark, the fill pops in with a slight overshoot, a light sweep glides across the mark, the wordmark rises letter by letter and the tagline fades in, a short hold, then everything fades out.\nSubject: [product]. Length 6s, 30fps, loop-friendly first and last frame.\nUse flat shapes, bold type and 2–3 brand colors; drive every animation from one time value t so each frame is deterministic.\nUse it inside one beat. Keep the bottom 15% free for captions.\nIf the aimotion skill (github.com/kstost/cokacmotion) is installed, read the notes of demo 116-logo-reveal and borrow only its technique, not its scene.",
+   "url": "https://ai-video-reference-kr.netlify.app/card/g20.html"
   },
   {
    "code": "E01",
